@@ -73,7 +73,7 @@ async def _run(days: int, speed_ms: int) -> None:
 
             db = SessionLocal()
             try:
-                result = sim_loop.advance_one_day(db)
+                result = await asyncio.to_thread(sim_loop.advance_one_day, db)
             finally:
                 db.close()
 

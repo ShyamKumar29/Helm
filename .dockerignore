@@ -1,0 +1,6 @@
+.git
+.env
+.venv
+web
+**/__pycache__
+postgres-data

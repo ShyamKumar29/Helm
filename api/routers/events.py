@@ -3,6 +3,7 @@
 # docs/backend/09-PHASE-B6-events-materiality-ws.md.
 from __future__ import annotations
 
+import asyncio
 import logging
 from typing import get_args
 
@@ -250,7 +251,10 @@ async def inject_event(body: EventBody, db: Session = Depends(get_session)):
     # broadcast on "decision" and "forecast". `state_after` is already the post-event state.
     decision_dict = None
     if material:
-        decision_dict = _reoptimize(db, event_id, score_value, state_after)
+        # In a thread: this calls our own /explain route, which needs the event loop free.
+        decision_dict = await asyncio.to_thread(
+            _reoptimize, db, event_id, score_value, state_after
+        )
         if decision_dict is not None:
             await hub.send("decision", sim_day, decision_dict)
             # A broadcast is never allowed to turn an already-committed decision into a

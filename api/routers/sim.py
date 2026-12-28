@@ -8,6 +8,7 @@
 # /execute/{id} is left as the B0 stub — 02-PHASE-PLAN.md calls it a cuttable convenience
 # route ("the sim loop already executes scheduled actions") and neither B5's nor B8's build
 # steps mention making it real.
+import asyncio
 import logging
 
 from fastapi import APIRouter, Depends
@@ -56,7 +57,8 @@ async def sim_step(body: SimStepBody, db: Session = Depends(get_session)):
     decisions: list[dict] = []
     sim_day = None
     for _ in range(body.days):
-        result = sim_loop.advance_one_day(db)
+        # In a thread: the day calls our own /explain route, which needs this event loop free.
+        result = await asyncio.to_thread(sim_loop.advance_one_day, db)
         sim_day = result.sim_day
         events += result.events
         decisions += result.decisions

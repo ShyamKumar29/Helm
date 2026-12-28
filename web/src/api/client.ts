@@ -33,7 +33,10 @@ export const USE_MOCK = false;
 // Real routes are mounted under /api (api/main.py) — the default here already includes it
 // so a bare `npm run dev` against a locally-running `uvicorn api.main:app` just works. Point
 // VITE_API_BASE at a different host/port (still including /api) to run against anything else.
-const API_BASE = import.meta.env.VITE_API_BASE ?? 'http://localhost:8000/api';
+// Production builds are served from the same origin as the API, so they use that origin.
+const API_BASE: string =
+  import.meta.env.VITE_API_BASE ??
+  (import.meta.env.DEV ? 'http://localhost:8000/api' : `${window.location.origin}/api`);
 // Exported so hooks/useStream.ts can derive `ws(s)://.../api/stream` from the same base
 // instead of hardcoding a second host/port to keep in sync with VITE_API_BASE.
 export { API_BASE };
