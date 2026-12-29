@@ -14,14 +14,7 @@
     "api": {
       "root": ".",
       "runtime": "container",
-      "entrypoint": "Dockerfile",
-      "functions": {
-        "Dockerfile": {
-          "affinity": {
-            "mode": "strict"
-          }
-        }
-      }
+      "entrypoint": "Dockerfile"
     }
   },
   "rewrites": [
