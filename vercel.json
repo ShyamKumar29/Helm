@@ -14,7 +14,15 @@
     "api": {
       "root": ".",
       "runtime": "container",
-      "entrypoint": "Dockerfile"
+      "entrypoint": "Dockerfile",
+      "functions": {
+        "Dockerfile": {
+          "maxConcurrency": 1000,
+          "affinity": {
+            "mode": "strict"
+          }
+        }
+      }
     }
   },
   "rewrites": [
