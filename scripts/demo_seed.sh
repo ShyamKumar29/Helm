@@ -1,5 +1,6 @@
 #!/bin/sh
-# Build step of the demo image: seed the world, then run 12 days so every panel has history.
+# Build step of the demo image: seed the world, then run 6 days: history in every panel,
+# and cash still tight enough that the GST shock crosses the re-optimization threshold.
 set -e
 initdb -D /seed/pg -A trust >/dev/null
 pg_ctl -D /seed/pg -o "-k /tmp -c listen_addresses=''" -w start >/dev/null
@@ -14,7 +15,7 @@ for _ in range(60):
     except httpx.TransportError:
         time.sleep(0.5)
 c.post("/sim/reset", json={}).raise_for_status()
-c.post("/sim/step", json={"days": 12}).raise_for_status()
+c.post("/sim/step", json={"days": 6}).raise_for_status()
 PY
 kill %1 2>/dev/null || kill $!
 pg_ctl -D /seed/pg -m fast -w stop >/dev/null

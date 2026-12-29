@@ -55,9 +55,8 @@ export function ChaosPanel({ disabled, onFire }: ChaosPanelProps) {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-text-secondary">
-        Inject a live shock and watch the agent re-optimize. No live engine wired up yet — this
-        replays the recorded shock in <span className="font-mono text-text-muted">decision.json</span> so the
-        sequence can be demoed end to end.
+        Inject a live shock. The engine re-forecasts, scores how much it matters, and re-optimizes
+        only when the change is big enough. Try the GST notice first.
       </p>
       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
         {CHAOS_PRESETS.map((preset) => {
